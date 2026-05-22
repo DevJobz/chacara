@@ -1,0 +1,104 @@
+{
+  "titulo": "Estruturas e Serviços",
+  "subtitulo": "Conheça cada espaço da chácara e consulte a disponibilidade diretamente via WhatsApp.",
+  "categorias": [
+    {
+      "id": "acomodacoes",
+      "icone": "🏠",
+      "titulo": "Acomodações",
+      "itens": [
+        {
+          "id": "casa-principal",
+          "nome": "Casa Principal",
+          "descricao": "Aconchegante casa com sala ampla equipada com TV e Wi-Fi, 4 sofás confortáveis, quarto com 4 beliches e banheiro completo. O coração da chácara, projetado para reunir famílias com conforto e alegria.",
+          "capacidade": "12 pessoas em camas • até 20 com colchões extras",
+          "whatsapp_mensagem": "Olá! Tenho interesse em alugar a *Casa Principal* da Chácara Madrugada Camponesa. Poderia me informar a disponibilidade e valores?"
+        },
+        {
+          "id": "suite-externa",
+          "nome": "Suíte Externa",
+          "descricao": "Suíte privativa com cama de casal, beliche e banheiro privativo. Perfeita para casais ou pequenas famílias que desejam mais privacidade, sem abrir mão do conforto e da conexão com a natureza.",
+          "capacidade": "Até 4 pessoas com conforto",
+          "whatsapp_mensagem": "Olá! Tenho interesse em alugar a *Suíte Externa* da Chácara Madrugada Camponesa. Poderia me informar a disponibilidade e valores?"
+        }
+      ]
+    },
+    {
+      "id": "lazer",
+      "icone": "🎉",
+      "titulo": "Lazer e Convívio",
+      "itens": [
+        {
+          "id": "piscinas",
+          "nome": "Piscinas",
+          "descricao": "Piscina adulta de 4x8x1,40m com prainha de areia e cascata decorativa. Piscina infantil separada, garantindo segurança e diversão para os pequenos. Uma área de lazer aquático completa e deslumbrante.",
+          "capacidade": "Comporta grupos familiares com conforto",
+          "whatsapp_mensagem": "Olá! Gostaria de saber mais sobre as *Piscinas* da Chácara Madrugada Camponesa. Poderia me informar disponibilidade e valores?"
+        },
+        {
+          "id": "salao-jogos",
+          "nome": "Salão de Jogos",
+          "descricao": "Salão coberto equipado com mesa de sinuca profissional e pebolim (totó/baby foot). O espaço ideal para os momentos de descontração e competição saudável entre amigos e família.",
+          "capacidade": "Até 15 pessoas simultaneamente",
+          "whatsapp_mensagem": "Olá! Gostaria de saber mais sobre o *Salão de Jogos* da Chácara Madrugada Camponesa. Poderia me informar disponibilidade?"
+        },
+        {
+          "id": "campo-futebol",
+          "nome": "Campo de Futebol",
+          "descricao": "Campinho de futebol gramado em área aberta, ideal para as tradicionais peladas entre amigos e familiares. Um espaço amplo e bem cuidado para aquela partida animada sob o sol do campo.",
+          "capacidade": "Ideal para grupos a partir de 10 participantes",
+          "whatsapp_mensagem": "Olá! Gostaria de saber mais sobre o *Campo de Futebol* da Chácara Madrugada Camponesa. Poderia me informar disponibilidade?"
+        },
+        {
+          "id": "casinha-boneca",
+          "nome": "Casinha de Boneca e Balanços",
+          "descricao": "Espaço lúdico especialmente criado com muito amor para as crianças. A casinha de boneca charmosa e os balanços são um verdadeiro sonho para os pequenos exploradores da família.",
+          "capacidade": "Ideal para crianças de 2 a 10 anos",
+          "whatsapp_mensagem": "Olá! Gostaria de saber mais sobre a *Casinha de Boneca e Balanços* da Chácara Madrugada Camponesa."
+        },
+        {
+          "id": "tanque-areia",
+          "nome": "Tanque de Areia",
+          "descricao": "Área de areia para brincadeiras infantis, proporcionando diversão e desenvolvimento sensorial para os menores da família. Um clássico que nunca sai de moda!",
+          "capacidade": "Ideal para crianças pequenas",
+          "whatsapp_mensagem": "Olá! Gostaria de saber mais sobre o *Tanque de Areia* da Chácara Madrugada Camponesa."
+        }
+      ]
+    },
+    {
+      "id": "servicos",
+      "icone": "📋",
+      "titulo": "Serviços e Locação",
+      "itens": [
+        {
+          "id": "diarias",
+          "nome": "Locação — Diárias",
+          "descricao": "Disponível para diárias durante a semana ou finais de semana. Ideal para famílias que buscam uma fuga rápida e revigorante do agito da cidade. A capacidade é para até 50 pessoas. Ideal para quem busca um espaço amplo para reunir mais pessoas e celebrar momentos especiais. Consulte disponibilidade e tarifas com antecedência.",
+          "capacidade": "Capacidade total: até 50 pessoas",
+          "whatsapp_mensagem": "Olá! Gostaria de consultar a disponibilidade e valores para *Diária* na Chácara Madrugada Camponesa. Qual seria a data de interesse?"
+        },
+        {
+          "id": "finais-semana",
+          "nome": "Locação — Finais de Semana e Feriados",
+          "descricao": "O pacote mais popular! Locação de sexta a domingo, perfeito para reuniões de família, aniversários e comemorações íntimas em meio à natureza. Capacidade para até 30 pessoas durante o dia e acomodação para até 20 pessoas para dormir. Reserve com antecedência para garantir sua data.",
+          "capacidade": "Até 30 pessoas no dia • até 20 para dormir",
+          "whatsapp_mensagem": "Olá! Gostaria de consultar a disponibilidade e valores para *Final de Semana ou Feriado* na Chácara Madrugada Camponesa. Quais datas tenho interesse?"
+        },
+        {
+          "id": "turismo-rural",
+          "nome": "Turismo Rural e Pedagógico",
+          "descricao": "🌱 Em breve! Estamos preparando experiências especiais de turismo rural e pedagógico para grupos escolares e visitantes que desejam se reconectar com a natureza e a vida autêntica do campo.",
+          "capacidade": "Em planejamento • Entre em contato para mais informações",
+          "whatsapp_mensagem": "Olá! Tenho interesse em saber mais sobre o *Turismo Rural e Pedagógico* da Chácara Madrugada Camponesa. Poderia me informar quando estará disponível?"
+        },
+        {
+          "id": "eventos-chacara",
+          "nome": "Eventos da Chácara — Festa Junina",
+          "descricao": "Uma festa tradicional, com muitas comidas típicas, fogueira, terço, quadrilha e brincadeiras. Acontece no primeiro sábado de julho. Entre em contato para mais informações e ingressos.",
+          "capacidade": "Consulte disponibilidade e reserve sua data",
+          "whatsapp_mensagem": "Olá! Gostaria de saber mais sobre os *Eventos da Chácara*, como a Festa Junina da Chácara Madrugada Camponesa!"
+        }
+      ]
+    }
+  ]
+}

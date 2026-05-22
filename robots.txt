@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /dados/
+
+Sitemap: https://www.chacaramadrugadacamponesa.com.br/sitemap.xml

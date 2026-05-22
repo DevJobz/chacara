@@ -1,0 +1,26 @@
+{
+  "titulo": "Por que escolher a Chácara Madrugada Camponesa?",
+  "subtitulo": "Um espaço pensado para reunir famílias, criar memórias e reconectar com a natureza.",
+  "itens": [
+    {
+      "icone": "leaf",
+      "titulo": "Ampla Área Verde",
+      "descricao": "Espaço generoso focado no descanso familiar, lazer e reuniões intimistas. Menos barulho, mais conexão genuína com quem você ama."
+    },
+    {
+      "icone": "waves",
+      "titulo": "Duas Piscinas",
+      "descricao": "Piscina adulta de 4x8x1,40m com prainha e cascata + piscina infantil. Diversão aquática completa e segura para toda a família."
+    },
+    {
+      "icone": "flame",
+      "titulo": "Área Gourmet Completa",
+      "descricao": "Churrasqueira, fogão a lenha, forno a lenha e salões abertos. Tudo para aquele churrasco inesquecível rodeado de natureza."
+    },
+    {
+      "icone": "star",
+      "titulo": "Diversão para Todas as Idades",
+      "descricao": "Campinho de futebol, salão de jogos com sinuca e pebolim, casinha de boneca e balanços. Entretenimento garantido do menor ao maior. Em visitas pedagógicas e colônias de férias, contamos com muitas brincadeiras tradicionais ao ar livre."
+    }
+  ]
+}

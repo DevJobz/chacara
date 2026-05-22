@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel Administrativo — Chácara Madrugada Camponesa</title>
+  <meta name="robots" content="noindex, nofollow" />
+
+  <!-- Netlify Identity Widget -->
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+
+  <!-- Google Fonts para o Preview -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garant:ital,wght@0,400;0,600;0,700;1,400&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Decap CMS -->
+  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+
+  <script>
+    // ─── PREVIEW CSS ──────────────────────────────────────────────────────────
+    CMS.registerPreviewStyle("/admin/preview.css");
+
+    // ─── HELPERS ─────────────────────────────────────────────────────────────
+    var h = window.h;
+    var createClass = window.createClass;
+
+    function stars(n) {
+      var s = '';
+      for (var i = 0; i < 5; i++) s += i < n ? '★' : '☆';
+      return s;
+    }
+
+    // ─── PREVIEW: HERO ───────────────────────────────────────────────────────
+    var HeroPreview = createClass({
+      render: function () {
+        var entry = this.props.entry;
+        var titulo     = entry.getIn(['data', 'titulo'])    || 'Chácara Madrugada Camponesa';
+        var subtitulo  = entry.getIn(['data', 'subtitulo']) || 'Seu refúgio de paz, lazer e memórias inesquecíveis';
+        var ctaTexto   = entry.getIn(['data', 'cta_texto']) || 'Consultar Disponibilidade';
+        var imgSrc     = entry.getIn(['data', 'imagem_fundo']);
+        var bg         = imgSrc ? this.props.getAsset(imgSrc) : null;
+
+        return h('div', { className: 'prev-hero', style: {
+          backgroundImage: bg ? 'url(' + bg.toString() + ')' : 'linear-gradient(135deg, #2D4A2A 0%, #8C5E3A 100%)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center'
+        }},
+          h('div', { className: 'prev-hero__overlay' },
+            h('span', { className: 'prev-hero__badge' }, '✦ Desde 2001'),
+            h('h1', { className: 'prev-hero__titulo' }, titulo),
+            h('p', { className: 'prev-hero__sub' }, subtitulo),
+            h('button', { className: 'prev-btn prev-btn--primary' }, ctaTexto)
+          )
+        );
+      }
+    });
+    CMS.registerPreviewTemplate('hero', HeroPreview);
+
+    // ─── PREVIEW: HISTÓRIA ───────────────────────────────────────────────────
+    var HistoriaPreview = createClass({
+      render: function () {
+        var entry  = this.props.entry;
+        var titulo = entry.getIn(['data', 'titulo']) || 'Nossa História';
+        var texto  = entry.getIn(['data', 'texto'])  || '';
+        var imgSrc = entry.getIn(['data', 'imagem']);
+        var alt    = entry.getIn(['data', 'imagem_alt']) || 'Família na chácara';
+        var bg     = imgSrc ? this.props.getAsset(imgSrc) : null;
+
+        return h('section', { className: 'prev-section prev-historia' },
+          h('div', { className: 'prev-container prev-historia__grid' },
+            h('div', { className: 'prev-historia__texto' },
+              h('span', { className: 'prev-badge' }, 'Nossa História'),
+              h('h2', { className: 'prev-titulo' }, titulo),
+              h('div', { className: 'prev-historia__body' }, texto)
+            ),
+            h('div', { className: 'prev-historia__imagem' },
+              bg
+                ? h('img', { src: bg.toString(), alt: alt })
+                : h('div', { className: 'prev-img-placeholder' }, '📷 Adicione uma imagem')
+            )
+          )
+        );
+      }
+    });
+    CMS.registerPreviewTemplate('historia', HistoriaPreview);
+
+    // ─── PREVIEW: DIFERENCIAIS ───────────────────────────────────────────────
+    var DiferenciaisPreview = createClass({
+      render: function () {
+        var entry    = this.props.entry;
+        var titulo   = entry.getIn(['data', 'titulo'])    || 'Por que escolher a Madrugada?';
+        var subtit   = entry.getIn(['data', 'subtitulo']) || '';
+        var itemsRaw = entry.getIn(['data', 'items']);
+        var items    = itemsRaw ? itemsRaw.toJS() : [];
+
+        return h('section', { className: 'prev-section' },
+          h('div', { className: 'prev-container' },
+            h('div', { className: 'prev-section-header' },
+              h('h2', { className: 'prev-titulo prev-titulo--center' }, titulo),
+              h('p', { className: 'prev-subtitulo' }, subtit)
+            ),
+            h('div', { className: 'prev-cards' },
+              items.map(function (item, i) {
+                return h('div', { className: 'prev-card', key: i },
+                  h('div', { className: 'prev-card__icone' }, item.icone || '🌿'),
+                  h('h3', { className: 'prev-card__titulo' }, item.titulo || '—'),
+                  h('p', { className: 'prev-card__desc' }, item.descricao || '')
+                );
+              })
+            )
+          )
+        );
+      }
+    });
+    CMS.registerPreviewTemplate('diferenciais', DiferenciaisPreview);
+
+    // ─── PREVIEW: ESTRUTURAS ─────────────────────────────────────────────────
+    var EstruturasPreview = createClass({
+      render: function () {
+        var entry    = this.props.entry;
+        var titulo   = entry.getIn(['data', 'titulo'])    || 'Estruturas e Serviços';
+        var subtit   = entry.getIn(['data', 'subtitulo']) || '';
+        var catsRaw  = entry.getIn(['data', 'categorias']);
+        var cats     = catsRaw ? catsRaw.toJS() : [];
+
+        return h('section', { className: 'prev-section prev-section--dark' },
+          h('div', { className: 'prev-container' },
+            h('div', { className: 'prev-section-header' },
+              h('h2', { className: 'prev-titulo prev-titulo--center prev-titulo--light' }, titulo),
+              h('p', { className: 'prev-subtitulo prev-subtitulo--light' }, subtit)
+            ),
+            h('div', { className: 'prev-accordion' },
+              cats.map(function (cat, ci) {
+                return h('div', { className: 'prev-accordion__cat', key: ci },
+                  h('div', { className: 'prev-accordion__cat-header' },
+                    h('span', {}, cat.icone || ''),
+                    h('span', {}, cat.titulo || '—')
+                  ),
+                  h('div', { className: 'prev-accordion__cat-body' },
+                    (cat.itens || []).map(function (item, ii) {
+                      return h('div', { className: 'prev-accordion__item', key: ii },
+                        h('strong', {}, item.nome || '—'),
+                        h('p', {}, item.descricao || ''),
+                        h('small', {}, '👥 ' + (item.capacidade || '')),
+                        h('button', { className: 'prev-btn prev-btn--sm' }, '💬 Consultar Disponibilidade')
+                      );
+                    })
+                  )
+                );
+              })
+            )
+          )
+        );
+      }
+    });
+    CMS.registerPreviewTemplate('estruturas', EstruturasPreview);
+
+    // ─── PREVIEW: GALERIA ────────────────────────────────────────────────────
+    var GaleriaPreview = createClass({
+      render: function () {
+        var entry   = this.props.entry;
+        var titulo  = entry.getIn(['data', 'titulo'])    || 'Galeria de Fotos';
+        var subtit  = entry.getIn(['data', 'subtitulo']) || '';
+        var fotosRaw = entry.getIn(['data', 'fotos']);
+        var fotos   = fotosRaw ? fotosRaw.toJS() : [];
+        var self    = this;
+
+        return h('section', { className: 'prev-section' },
+          h('div', { className: 'prev-container' },
+            h('div', { className: 'prev-section-header' },
+              h('h2', { className: 'prev-titulo prev-titulo--center' }, titulo),
+              h('p', { className: 'prev-subtitulo' }, subtit)
+            ),
+            h('div', { className: 'prev-galeria' },
+              fotos.map(function (foto, i) {
+                var assetSrc = self.props.getAsset(foto.src);
+                return h('div', { className: 'prev-galeria__item', key: i },
+                  h('img', { src: assetSrc ? assetSrc.toString() : foto.src, alt: foto.legenda || '' }),
+                  h('span', { className: 'prev-galeria__legenda' }, foto.legenda || '')
+                );
+              })
+            )
+          )
+        );
+      }
+    });
+    CMS.registerPreviewTemplate('galeria', GaleriaPreview);
+
+    // ─── PREVIEW: DEPOIMENTOS ────────────────────────────────────────────────
+    var DepoimentosPreview = createClass({
+      render: function () {
+        var entry    = this.props.entry;
+        var titulo   = entry.getIn(['data', 'titulo'])    || 'O que nossos hóspedes dizem';
+        var subtit   = entry.getIn(['data', 'subtitulo']) || '';
+        var itemsRaw = entry.getIn(['data', 'items']);
+        var items    = itemsRaw ? itemsRaw.toJS() : [];
+        var self     = this;
+
+        return h('section', { className: 'prev-section' },
+          h('div', { className: 'prev-container' },
+            h('div', { className: 'prev-section-header' },
+              h('h2', { className: 'prev-titulo prev-titulo--center' }, titulo),
+              h('p', { className: 'prev-subtitulo' }, subtit)
+            ),
+            h('div', { className: 'prev-depoimentos' },
+              items.map(function (dep, i) {
+                var avatarAsset = dep.foto ? self.props.getAsset(dep.foto) : null;
+                return h('div', { className: 'prev-dep', key: i },
+                  h('div', { className: 'prev-dep__stars' }, stars(dep.estrelas || 5)),
+                  h('p', { className: 'prev-dep__texto' }, '"' + (dep.texto || '') + '"'),
+                  h('div', { className: 'prev-dep__autor' },
+                    avatarAsset
+                      ? h('img', { className: 'prev-dep__avatar', src: avatarAsset.toString(), alt: dep.nome })
+                      : h('div', { className: 'prev-dep__avatar prev-dep__avatar--placeholder' }, dep.nome ? dep.nome[0] : '?'),
+                    h('div', {},
+                      h('strong', {}, dep.nome || '—'),
+                      h('small', {}, ' · ' + (dep.cidade || '') + ' · ' + (dep.data || ''))
+                    )
+                  )
+                );
+              })
+            )
+          )
+        );
+      }
+    });
+    CMS.registerPreviewTemplate('depoimentos', DepoimentosPreview);
+
+    // ─── PREVIEW: CONTATO ────────────────────────────────────────────────────
+    var ContatoPreview = createClass({
+      render: function () {
+        var entry     = this.props.entry;
+        var titulo    = entry.getIn(['data', 'titulo'])    || 'Contato e Localização';
+        var subtit    = entry.getIn(['data', 'subtitulo']) || '';
+        var endereco  = entry.getIn(['data', 'endereco'])  || '';
+        var referencia = entry.getIn(['data', 'referencia']) || '';
+        var visitas   = entry.getIn(['data', 'visitas'])   || '';
+        var telRaw    = entry.getIn(['data', 'telefones']);
+        var tels      = telRaw ? telRaw.toJS() : [];
+        var rsRaw     = entry.getIn(['data', 'redes_sociais']);
+        var rs        = rsRaw ? rsRaw.toJS() : [];
+        var platRaw   = entry.getIn(['data', 'plataformas']);
+        var plat      = platRaw ? platRaw.toJS() : [];
+
+        return h('section', { className: 'prev-section' },
+          h('div', { className: 'prev-container' },
+            h('div', { className: 'prev-section-header' },
+              h('h2', { className: 'prev-titulo prev-titulo--center' }, titulo),
+              h('p', { className: 'prev-subtitulo' }, subtit)
+            ),
+            h('div', { className: 'prev-contato-grid' },
+              h('div', { className: 'prev-contato-info' },
+                h('div', { className: 'prev-info-block' },
+                  h('h4', {}, '📍 Endereço'),
+                  h('p', {}, endereco),
+                  h('small', {}, referencia)
+                ),
+                h('div', { className: 'prev-info-block' },
+                  h('h4', {}, '📞 Contatos'),
+                  tels.map(function (t, i) {
+                    return h('p', { key: i }, t.nome + ': ' + t.numero);
+                  })
+                ),
+                h('div', { className: 'prev-info-block' },
+                  h('h4', {}, '🕐 Visitas'),
+                  h('p', {}, visitas)
+                ),
+                rs.length > 0 && h('div', { className: 'prev-info-block' },
+                  h('h4', {}, '📱 Redes Sociais'),
+                  rs.map(function (r, i) {
+                    return h('p', { key: i }, r.nome + ': ' + r.url);
+                  })
+                ),
+                plat.length > 0 && h('div', { className: 'prev-info-block' },
+                  h('h4', {}, '🔗 Plataformas de Locação'),
+                  plat.map(function (p, i) {
+                    return h('p', { key: i }, p.nome + ': ' + p.url);
+                  })
+                )
+              ),
+              h('div', { className: 'prev-contato-mapa' },
+                h('div', { className: 'prev-mapa-placeholder' }, '🗺️ Mapa do Google irá aparecer aqui')
+              )
+            )
+          )
+        );
+      }
+    });
+    CMS.registerPreviewTemplate('contato', ContatoPreview);
+
+    // ─── PREVIEW: REGRAS ─────────────────────────────────────────────────────
+    var RegrasPreview = createClass({
+      render: function () {
+        var entry      = this.props.entry;
+        var titulo     = entry.getIn(['data', 'titulo'])    || 'Regras e Observações';
+        var subtit     = entry.getIn(['data', 'subtitulo']) || '';
+        var gruposRaw  = entry.getIn(['data', 'grupos']);
+        var grupos     = gruposRaw ? gruposRaw.toJS() : [];
+        var obs        = entry.getIn(['data', 'observacao']) || '';
+
+        return h('section', { className: 'prev-section' },
+          h('div', { className: 'prev-container' },
+            h('div', { className: 'prev-section-header' },
+              h('h2', { className: 'prev-titulo prev-titulo--center' }, titulo),
+              h('p', { className: 'prev-subtitulo' }, subtit)
+            ),
+            h('div', { className: 'prev-regras-grid' },
+              grupos.map(function (grupo, gi) {
+                return h('div', { className: 'prev-regra-card', key: gi },
+                  h('div', { className: 'prev-regra-card__header' },
+                    h('span', { className: 'prev-regra-card__icone' }, grupo.icone || '📋'),
+                    h('h3', {}, grupo.titulo || '—')
+                  ),
+                  h('ul', { className: 'prev-regra-card__lista' },
+                    (grupo.regras || []).map(function (r, ri) {
+                      return h('li', { key: ri }, r.texto || r);
+                    })
+                  )
+                );
+              })
+            ),
+            obs && h('div', { className: 'prev-obs' }, obs)
+          )
+        );
+      }
+    });
+    CMS.registerPreviewTemplate('regras', RegrasPreview);
+  </script>
+
+</body>
+</html>

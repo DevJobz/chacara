@@ -1,0 +1,36 @@
+{
+  "titulo": "Regras e Observações",
+  "subtitulo": "Para que todos possam desfrutar plenamente do espaço, pedimos atenção às nossas regras de convivência.",
+  "itens": [
+    {
+      "icone": "🎵",
+      "titulo": "Uso de Som",
+      "texto": "Uso de som permitido com bom senso e respeito à vizinhança. Mantenha o volume em níveis agradáveis, especialmente no período noturno. A tranquilidade do campo é um dos nossos maiores tesouros."
+    },
+    {
+      "icone": "🌿",
+      "titulo": "Tranquilidade do Campo",
+      "texto": "O foco da chácara é o descanso e a reconexão familiar. Pedimos que todos contribuam para manter o ambiente sereno e acolhedor, valorizando o que a natureza nos oferece."
+    },
+    {
+      "icone": "🦟",
+      "titulo": "Contato com a Natureza",
+      "texto": "Recomendamos o uso de repelente para maior conforto durante a estadia. A natureza é linda, mas pede cuidados básicos."
+    },
+    {
+      "icone": "📅",
+      "titulo": "Agendamento Obrigatório",
+      "texto": "Visitas para conhecer a chácara são realizadas apenas mediante agendamento prévio via WhatsApp. Evite deslocamentos desnecessários."
+    },
+    {
+      "icone": "👨‍👩‍👧‍👦",
+      "titulo": "Foco Familiar e Intimista",
+      "texto": "A chácara é voltada para reuniões familiares e grupos menores. Priorizamos experiências de qualidade, conexão genuína e momentos que criam memórias para toda a vida."
+    },
+    {
+      "icone": "🧹",
+      "titulo": "Conservação do Espaço",
+      "texto": "Ajude a manter a chácara sempre linda e acolhedora! Pedimos cuidado e respeito com todo o espaço para que próximos hóspedes também possam aproveitá-lo ao máximo."
+    }
+  ]
+}

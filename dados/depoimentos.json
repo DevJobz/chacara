@@ -1,0 +1,34 @@
+{
+  "titulo": "O que nossas famílias dizem",
+  "subtitulo": "Experiências reais de quem já viveu momentos inesquecíveis aqui na Chácara.",
+  "itens": [
+    {
+      "nome": "Rodrigo Simão",
+      "foto": "assets/images/uploads/dep.png",
+      "avaliacao": 5,
+      "texto": "Muito aconchegante...nascer do sol maravilhoso",
+      "data": "há 4 meses"
+    },
+    {
+      "nome": "Adriano José",
+      "foto": "assets/images/uploads/dep.png",
+      "avaliacao": 5,
+      "texto": "Uma ótima Chácara para você fazer um aniversários, confraternizações, reuniões com os amigos. O proprietário é super gente boa e te ajuda no que for possível. Fizemos o aniversário do meu filho no sábado e acabamos no domingo fazendo um arroz carreteiro com os amigos, todos gostaram do lugar, recomendo!!!",
+      "data": "há 10 meses"
+    },
+    {
+      "nome": "Renata Timoteo",
+      "foto": "assets/images/uploads/dep.png",
+      "avaliacao": 5,
+      "texto": "Lugar encantador,tudo muito limpo,agradável, com certeza voltaremos mais vezes.",
+      "data": "há 1 ano"
+    },
+    {
+      "nome": "Jesus R.",
+      "foto": "/assets/images/uploads/dep.png",
+      "avaliacao": 5,
+      "texto": "Um lugar excelente para almoçarmos. Tudo muito gostoso 😋 que Deus continue abençoando vcs 🙏🏾 …",
+      "data": "há 1 ano"
+    }
+  ]
+}

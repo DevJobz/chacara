@@ -1,0 +1,214 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "assets/images/uploads"
+public_folder: "/assets/images/uploads"
+
+locale: "pt"
+
+collections:
+
+  # ── HERO ──────────────────────────────────────────────────
+  - name: "hero"
+    label: "🏡 Hero — Capa do Site"
+    files:
+      - name: "hero"
+        label: "Capa do Site"
+        file: "dados/hero.json"
+        format: "json"
+        fields:
+          - { label: "Título Principal", name: "titulo", widget: "string", hint: "Ex: Chácara Madrugada Camponesa" }
+          - { label: "Subtítulo", name: "subtitulo", widget: "string" }
+          - { label: "Texto do Botão Principal (WhatsApp)", name: "cta_texto", widget: "string" }
+          - { label: "Número WhatsApp (com código internacional, sem +)", name: "cta_whatsapp", widget: "string", hint: "Ex: 5514999032924" }
+          - { label: "Mensagem pré-definida do WhatsApp", name: "cta_mensagem", widget: "string" }
+          - { label: "Texto do Botão Secundário", name: "cta_secundario_texto", widget: "string" }
+          - { label: "Link do Botão Secundário (âncora)", name: "cta_secundario_link", widget: "string", hint: "Ex: #estruturas" }
+          - label: "Imagem de Fundo"
+            name: "imagem_fundo"
+            widget: "image"
+            required: false
+            hint: "Foto ampla da chácara (gramado, piscina ou casa). Recomendado: 1920x1080px."
+
+  # ── HISTÓRIA ──────────────────────────────────────────────
+  - name: "historia"
+    label: "📖 História da Chácara"
+    files:
+      - name: "historia"
+        label: "Seção História"
+        file: "dados/historia.json"
+        format: "json"
+        fields:
+          - { label: "Título da Seção", name: "titulo", widget: "string" }
+          - { label: "Texto da História", name: "texto", widget: "markdown", hint: "O texto completo da história da chácara." }
+          - label: "Imagem da Família / Propriedade"
+            name: "imagem"
+            widget: "image"
+            required: false
+            hint: "Foto aconchegante da família ou da propriedade. Recomendado: 800x600px."
+          - { label: "Texto alternativo da imagem (acessibilidade)", name: "imagem_alt", widget: "string" }
+
+  # ── DIFERENCIAIS ──────────────────────────────────────────
+  - name: "diferenciais"
+    label: "⭐ Diferenciais"
+    files:
+      - name: "diferenciais"
+        label: "Seção Diferenciais"
+        file: "dados/diferenciais.json"
+        format: "json"
+        fields:
+          - { label: "Título da Seção", name: "titulo", widget: "string" }
+          - { label: "Subtítulo da Seção", name: "subtitulo", widget: "string" }
+          - label: "Cards de Diferenciais"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.titulo}}"
+            fields:
+              - { label: "Ícone (emoji)", name: "icone", widget: "string", hint: "Use um emoji. Ex: 🌿" }
+              - { label: "Título do Diferencial", name: "titulo", widget: "string" }
+              - { label: "Descrição", name: "descricao", widget: "text" }
+
+  # ── ESTRUTURAS ────────────────────────────────────────────
+  - name: "estruturas"
+    label: "🏗️ Estruturas e Serviços"
+    files:
+      - name: "estruturas"
+        label: "Accordion de Estruturas"
+        file: "dados/estruturas.json"
+        format: "json"
+        fields:
+          - { label: "Título da Seção", name: "titulo", widget: "string" }
+          - { label: "Subtítulo da Seção", name: "subtitulo", widget: "string" }
+          - label: "Categorias"
+            name: "categorias"
+            widget: "list"
+            summary: "{{fields.titulo}}"
+            fields:
+              - { label: "ID único (sem espaços, sem acentos)", name: "id", widget: "string", hint: "Ex: acomodacoes" }
+              - { label: "Ícone (emoji)", name: "icone", widget: "string" }
+              - { label: "Título da Categoria", name: "titulo", widget: "string" }
+              - label: "Itens da Categoria"
+                name: "itens"
+                widget: "list"
+                summary: "{{fields.nome}}"
+                fields:
+                  - { label: "ID único do item", name: "id", widget: "string" }
+                  - { label: "Nome do Espaço/Serviço", name: "nome", widget: "string" }
+                  - { label: "Descrição detalhada", name: "descricao", widget: "text" }
+                  - { label: "Capacidade", name: "capacidade", widget: "string" }
+                  - { label: "Mensagem WhatsApp (texto pré-definido)", name: "whatsapp_mensagem", widget: "text", hint: "Texto que será enviado ao clicar em 'Consultar Disponibilidade'." }
+
+  # ── GALERIA ───────────────────────────────────────────────
+  - name: "galeria"
+    label: "📸 Galeria de Fotos"
+    files:
+      - name: "galeria"
+        label: "Galeria"
+        file: "dados/galeria.json"
+        format: "json"
+        fields:
+          - { label: "Título da Seção", name: "titulo", widget: "string" }
+          - { label: "Subtítulo da Seção", name: "subtitulo", widget: "string" }
+          - label: "Fotos"
+            name: "fotos"
+            widget: "list"
+            summary: "{{fields.legenda}}"
+            fields:
+              - label: "Imagem"
+                name: "src"
+                widget: "image"
+                hint: "Recomendado: 1200x800px. Formatos: JPG ou WebP."
+              - { label: "Legenda", name: "legenda", widget: "string" }
+              - { label: "Categoria", name: "categoria", widget: "select", options: ["piscina", "acomodacoes", "gastronomia", "lazer", "natureza", "area-gourmet"] }
+              - { label: "É vídeo?", name: "is_video", widget: "boolean", default: false, required: false }
+              - { label: "URL do Vídeo (se for vídeo)", name: "video_url", widget: "string", required: false }
+
+  # ── DEPOIMENTOS ───────────────────────────────────────────
+  - name: "depoimentos"
+    label: "💬 Depoimentos"
+    files:
+      - name: "depoimentos"
+        label: "Seção de Depoimentos"
+        file: "dados/depoimentos.json"
+        format: "json"
+        fields:
+          - { label: "Título da Seção", name: "titulo", widget: "string" }
+          - { label: "Subtítulo da Seção", name: "subtitulo", widget: "string" }
+          - label: "Depoimentos"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.nome}}"
+            fields:
+              - { label: "Nome do Hóspede", name: "nome", widget: "string" }
+              - { label: "Cidade / Estado", name: "cidade", widget: "string" }
+              - { label: "Texto do Depoimento", name: "texto", widget: "text" }
+              - { label: "Avaliação (1 a 5 estrelas)", name: "estrelas", widget: "number", value_type: "int", min: 1, max: 5, default: 5 }
+              - label: "Foto do Hóspede (opcional)"
+                name: "foto"
+                widget: "image"
+                required: false
+                hint: "Foto de perfil do hóspede. Recomendado: 200x200px."
+              - { label: "Data da Estadia (Ex: Janeiro 2025)", name: "data", widget: "string" }
+
+  # ── CONTATO ───────────────────────────────────────────────
+  - name: "contato"
+    label: "📞 Contato e Localização"
+    files:
+      - name: "contato"
+        label: "Contato e Localização"
+        file: "dados/contato.json"
+        format: "json"
+        fields:
+          - { label: "Título da Seção", name: "titulo", widget: "string" }
+          - { label: "Subtítulo da Seção", name: "subtitulo", widget: "string" }
+          - label: "Telefones"
+            name: "telefones"
+            widget: "list"
+            summary: "{{fields.nome}}: {{fields.numero}}"
+            fields:
+              - { label: "Nome do Responsável", name: "nome", widget: "string" }
+              - { label: "Número com DDD (ex: (14) 99903-2924)", name: "numero", widget: "string" }
+              - { label: "Número com código internacional (para link WhatsApp)", name: "wa_numero", widget: "string", hint: "Ex: 5514999032924" }
+          - { label: "Endereço completo", name: "endereco", widget: "string" }
+          - { label: "Referência de distância", name: "referencia", widget: "string" }
+          - { label: "URL do Google Maps Embed (somente o src do iframe)", name: "maps_embed", widget: "string" }
+          - { label: "Informações sobre Visitas e Horários", name: "visitas", widget: "text" }
+          - label: "Links das Redes Sociais"
+            name: "redes_sociais"
+            widget: "list"
+            summary: "{{fields.nome}}"
+            fields:
+              - { label: "Rede Social", name: "nome", widget: "select", options: ["Instagram", "Facebook", "YouTube", "TikTok", "WhatsApp"] }
+              - { label: "URL completa do perfil", name: "url", widget: "string" }
+          - label: "Sites Parceiros / Plataformas de Locação"
+            name: "plataformas"
+            widget: "list"
+            summary: "{{fields.nome}}"
+            fields:
+              - { label: "Nome da Plataforma", name: "nome", widget: "string" }
+              - { label: "URL da listagem", name: "url", widget: "string" }
+
+  # ── REGRAS ────────────────────────────────────────────────
+  - name: "regras"
+    label: "📋 Regras e Observações"
+    files:
+      - name: "regras"
+        label: "Regras de Convivência"
+        file: "dados/regras.json"
+        format: "json"
+        fields:
+          - { label: "Título da Seção", name: "titulo", widget: "string" }
+          - { label: "Subtítulo da Seção", name: "subtitulo", widget: "string" }
+          - label: "Grupos de Regras"
+            name: "grupos"
+            widget: "list"
+            summary: "{{fields.titulo}}"
+            fields:
+              - { label: "Ícone (emoji)", name: "icone", widget: "string" }
+              - { label: "Título do Grupo", name: "titulo", widget: "string" }
+              - label: "Regras do Grupo"
+                name: "regras"
+                widget: "list"
+                field: { label: "Regra", name: "texto", widget: "string" }
+          - { label: "Observação de Rodapé", name: "observacao", widget: "text", required: false }

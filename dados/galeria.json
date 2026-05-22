@@ -1,0 +1,62 @@
+{
+  "titulo": "Galeria de Fotos",
+  "subtitulo": "Cada canto da chácara foi pensado para proporcionar momentos únicos. Confira e se apaixone!",
+  "midias": [
+    {
+      "tipo": "imagem",
+      "src": "assets/images/uploads/piscina.png",
+  "thumb": "assets/images/uploads/piscina.png",
+      "legenda": "Piscina adulta com prainha e cascata",
+      "categoria": "Piscinas"
+    },
+    {
+      "tipo": "imagem",
+      "src": "assets/images/uploads/area.png",
+  "thumb": "assets/images/uploads/area.png",
+      "legenda": "Ampla área verde da chácara",
+      "categoria": "Área Verde"
+    },
+    {
+      "tipo": "imagem",
+      "src": "assets/images/uploads/casa.png",
+  "thumb": "assets/images/uploads/casa.png",
+      "legenda": "Casa principal aconchegante",
+      "categoria": "Acomodações"
+    },
+    {
+      "tipo": "imagem",
+      "src": "assets/images/uploads/gourmet.png",
+  "thumb": "assets/images/uploads/gourmet.png",
+      "legenda": "Área gourmet completa com churrasqueira",
+      "categoria": "Área Gourmet"
+    },
+    {
+      "tipo": "imagem",
+      "src": "assets/images/uploads/acomoda.png",
+  "thumb": "assets/images/uploads/acomoda.png",
+      "legenda": "Acomodações confortáveis",
+      "categoria": "Acomodações"
+    },
+    {
+      "tipo": "imagem",
+      "src": "assets/images/uploads/boneca.png",
+  "thumb": "assets/images/uploads/boneca.png",
+      "legenda": "Casinha de boneca e área infantil",
+      "categoria": "Lazer"
+    },
+    {
+      "tipo": "imagem",
+      "src": "assets/images/uploads/campo.png",
+  "thumb": "assets/images/uploads/campo.png",
+      "legenda": "Campinho de futebol gramado",
+      "categoria": "Lazer"
+    },
+    {
+      "tipo": "imagem",
+      "src": "assets/images/uploads/tarde.png",
+  "thumb": "assets/images/uploads/tarde.png",
+      "legenda": "Entardecer na chácara",
+      "categoria": "Natureza"
+    }
+  ]
+}
